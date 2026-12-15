@@ -1,0 +1,75 @@
+DSH profile smoke evidence — 2026-12-15
+========================================
+
+Environment: DSH CLI `dsh --version` = 0.3.0-rc.2 (Windows npm install under WSL).
+Isolation: DSH_HOME and the working directory were fresh `mktemp -d` directories under
+/tmp. No real ~/.dsh profile was read or written. The bundle was linked from this
+directory; no npm publish, git push, or change to /home/yy/deepseek-harness was made.
+
+Commands and results
+--------------------
+
+1) Create a profile from the shipped web template and dump its config:
+
+   DSH_HOME=<tmp>/dsh-home dsh --profile smoke --from-default-profile web --dump-config
+   -> exit 0
+
+2) Install this local bundle (no dependencies, no build scripts):
+
+   DSH_HOME=<tmp>/dsh-home dsh plugin --profile smoke add <abs>/forge-gitee
+   -> exit 0
+   stdout:
+     Already up to date
+     dependencies:
+     + dsh-forge-gitee <- ../../../../../.../forge-gitee
+     Done in 73ms using pnpm v12.21.0
+
+3) Compose the profile with the bundle's cordis.patch.yml:
+
+   DSH_HOME=<tmp>/dsh-home dsh --profile smoke --dump-config
+   -> exit 0
+   composed rows include:
+     # == dsh-forge-gitee
+     - id: forge-gitee
+       name: dsh-forge-gitee
+       config:
+         hosts:
+           - gitee.com
+
+4) Compose with the optional forge-registry overlay for standalone use:
+
+   DSH_HOME=<tmp>/dsh-home dsh --profile smoke \
+     --patch <abs>/forge-gitee/cordis.forge-registry.patch.yml --dump-config
+   -> exit 0
+   composed rows include:
+     # == dsh-forge-gitee
+     - id: forge-gitee
+       name: dsh-forge-gitee
+     # == <abs>/forge-gitee/cordis.forge-registry.patch.yml
+     - id: forge
+       name: '@deepseek-ai/dsh-experimental-forge'
+
+5) Resolve the installed bundle by package name from the profile directory:
+
+   cd <tmp>/dsh-home/profiles/smoke
+   node --input-type=module -e "const m = await import('dsh-forge-gitee'); ..."
+   -> exports: AUTH_MODES, DEFAULT_CONFIG, FORGE, GiteeProvider, SUPPORTED_MERGE_METHODS,
+      apply, changeRequestKey, checkedRepository, checkedRepositoryParts, encodePath,
+      encodeSegment, inject, isCommit, isHost, isSegment, name, parseChangeRequestUrl,
+      parseRemoteUrl, resolveOptions, resolveToken
+   -> name: forge-gitee, inject: ["forge"]
+   -> new GiteeProvider({ hosts: ['gitee.com'] }): forge=gitee, label=Gitee,
+      changeRequestNoun=pull-request, snapshotBatchSize=8
+   -> readiness without a token: {"state":"unauthenticated",...}
+
+Not verified: booting the host application in this WSL environment
+-------------------------------------------------------------------
+The host `dsh` is the Windows npm installation; HCB-030 (2026-12-15) documented that it
+cannot boot a profile under WSL because of a missing Linux native binding
+(`node-addon-require-builtin-linux-x64-gnu`). A 25-second `dsh --profile smoke --patch
+... --no-open --port 0` attempt emitted no ready line and was terminated by timeout.
+That is a host-runtime limitation, not a plugin failure: the bundle installs, its
+`engines.dsh: ^0.3.0-rc.2` is accepted, and its patch composes. Actual provider
+registration and polling were instead verified with the checkout's compiled
+`ForgeService` 0.3.0-rc.2 and real Cordis in test/plugin.test.mjs, and reproduced in
+evidence/mock-evidence.json (dshIntegration).

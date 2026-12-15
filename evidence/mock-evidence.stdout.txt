@@ -1,0 +1,7 @@
+mock evidence written: evidence/mock-evidence.json (19 requests)
+dsh integration: ForgeService 0.3.0-rc.2, watch key gitee:gitee.com/acme/widgets#7
+snapshot open: state=open draft=false mergeReady=true checks=pending additions=5 deletions=1
+snapshot draft: draft=true mergeability=conflicting reviewersTruncated=true
+diff: 18 lines; stale=stale
+actions: markReady=ok draftAfter=false; merge=ok stateAfter=merged
+token leak check: absent from evidence (25-char mock token)

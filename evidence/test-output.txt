@@ -1,0 +1,111 @@
+
+> dsh-forge-gitee@0.1.0 test
+> node --test test/*.test.mjs
+
+▶ GiteeProvider.readiness
+  ✔ probes /user with a configured token and reports ready (26.891218ms)
+  ✔ reports unauthenticated without a token or with a rejected token, naming no sign-in command (29.207529ms)
+  ✔ reports unavailable for an unconfigured host, a failed probe, or an unreachable API (127.776035ms)
+✔ GiteeProvider.readiness (184.80607ms)
+▶ GiteeProvider.findByHead
+  ✔ finds same-repository pull requests by head branch and excludes forks (65.021384ms)
+  ✔ returns no results for the default branch without listing pull requests (46.240053ms)
+  ✔ works for another repository and returns no results for closed heads (43.928742ms)
+  ✔ rejects unconfigured hosts, unknown repositories, invalid input, and failed lookups (65.63775ms)
+  ✔ stops a lookup when the signal aborts (101.60834ms)
+✔ GiteeProvider.findByHead (323.035154ms)
+▶ GiteeProvider.markReady
+  ✔ clears the draft flag on a draft pull request with one authenticated PATCH (61.321907ms)
+  ✔ resolves undefined without writing when the pull request is already ready (37.550208ms)
+  ✔ requires a token and reports a rejected credential as unauthenticated (40.92681ms)
+  ✔ maps missing pull requests, refusals, and ambiguous writes (51.13266ms)
+✔ GiteeProvider.markReady (191.279023ms)
+▶ GiteeProvider.merge
+  ✔ merges with the requested method while the head matches (23.808542ms)
+  ✔ refuses a moved head before writing and rejects malformed input (41.577713ms)
+  ✔ treats an already merged pull request at the confirmed head as merged and another head as stale (42.072754ms)
+  ✔ requires a token and maps a rejected credential to unauthenticated (39.472295ms)
+  ✔ reports a refusal with the same head as failed and a moved head after refusal as stale (52.909133ms)
+  ✔ reconciles an ambiguous write: unknown when still open, merged when the re-read confirms it (39.797149ms)
+✔ GiteeProvider.merge (240.016019ms)
+▶ pure Gitee mappings
+  ✔ maps Gitee check statuses and conclusions onto DSH check states (0.868959ms)
+  ✔ derives the check rollup, keeping cancelled checks non-passing (0.130917ms)
+  ✔ normalizes both check-run response shapes (0.890169ms)
+  ✔ maps check runs with null workflows and rerun identities (0.510046ms)
+  ✔ sums string and numeric file additions/deletions (0.223457ms)
+  ✔ builds a unified patch with a/ and b/ prefixes from per-file patches (0.404554ms)
+  ✔ supports deleted, renamed, and self-headed patches (0.276048ms)
+  ✔ reports too-large for Gitee too_large files and files with changes but no patch, and skips binary no-change files (0.183131ms)
+  ✔ normalizes label colors to six lowercase hex digits or null (0.34294ms)
+  ✔ maps lifecycle state and mergeability (0.2993ms)
+  ✔ maps assigned reviewers, excluding the author and marking truncation (0.24647ms)
+  ✔ rejects malformed snapshots with an explicit diagnostic (0.47749ms)
+  ✔ maps descriptions with label truncation and no rewritten images (1.092995ms)
+  ✔ redacts tokens and access_token values from diagnostics (0.232949ms)
+✔ pure Gitee mappings (7.50402ms)
+▶ real DSH ForgeService integration (0.3.0-rc.2)
+  ✔ loads the checkout forge registry at 0.3.0-rc.2 (49.170437ms)
+  ✔ registers through Cordis, describes the family, and maps remotes, URLs, and keys (65.119045ms)
+  ✔ polls through ctx.forge.watch and delivers the mapped snapshot (85.136439ms)
+  ✔ delegates implemented reads and actions through ctx.forge (84.798233ms)
+  ✔ reports every omitted capability as unsupported or failed, never as implemented (49.678134ms)
+  ✔ unregisters the provider when its plugin fiber is disposed (60.804259ms)
+  ✔ validates plugin configuration before registering (84.565722ms)
+  ✔ mounts without a token for public reads and reports readiness as unauthenticated (44.821371ms)
+✔ real DSH ForgeService integration (0.3.0-rc.2) (525.742503ms)
+▶ GiteeProvider.fetch snapshots
+  ✔ maps an open, ready pull request with checks, reviewers, files, and labels (53.53425ms)
+  ✔ maps a draft conflicting pull request with truncated reviewers and passing checks (44.578832ms)
+  ✔ maps merged and closed pull requests, reporting unknown mergeability after the head is gone (67.175428ms)
+  ✔ returns one result per ref and limits a missing or unserved pull request to its own entry (52.131827ms)
+  ✔ rejects an invalid repository or number before sending a request (33.720439ms)
+  ✔ returns an empty map for no refs (61.612767ms)
+  ✔ caches file summaries by head commit and re-reads them when the head moves (76.018823ms)
+  ✔ marks a polling check preview truncated at 100 and reads all pages through fetchChecks (77.92811ms)
+✔ GiteeProvider.fetch snapshots (467.915643ms)
+▶ GiteeProvider read failures
+  ✔ maps a rejected credential to unauthenticated without leaking it (58.293213ms)
+  ✔ maps rate limits, permanent refusals, parse failures, and malformed payloads (63.722035ms)
+  ✔ fails a snapshot when its file-list read fails (39.212147ms)
+  ✔ fails a snapshot when its check-run read fails (40.792477ms)
+  ✔ reports an unreachable API as unavailable (79.29279ms)
+✔ GiteeProvider read failures (281.792464ms)
+▶ GiteeProvider.diff, fileText, and readDescription
+  ✔ builds one a/b-prefixed unified patch from per-file Gitee patches (35.686494ms)
+  ✔ returns stale when the head moved, and does not read files (39.604486ms)
+  ✔ accepts a recorded base without changing the patch, and validates commit arguments (43.762793ms)
+  ✔ reports new files, too_large files, missing patches, and missing pull requests (44.980592ms)
+  ✔ reads file text through the contents API, decoding base64 and encoding paths (37.685853ms)
+  ✔ maps directories, missing files, oversized files, bad commits, and unsafe paths (25.883278ms)
+  ✔ reads descriptions with normalized labels and label truncation (15.984485ms)
+✔ GiteeProvider.diff, fileText, and readDescription (243.992726ms)
+▶ GiteeProvider configuration, auth modes, environment tokens, and aborts
+  ✔ validates configuration and keeps the token off enumerable properties (16.238995ms)
+  ✔ reads a token from a custom environment variable when config.token is absent (22.916068ms)
+  ✔ supports bearer auth without putting the token in a URL (22.653977ms)
+  ✔ aborts an in-flight fetch promptly with the caller reason (42.27508ms)
+  ✔ rejects a pre-aborted signal without sending a request (2.536004ms)
+  ✔ aborts a check-run read promptly (50.616626ms)
+✔ GiteeProvider configuration, auth modes, environment tokens, and aborts (157.690237ms)
+▶ remote and pull request URLs
+  ✔ parses HTTPS, SSH, git, and scp remotes for gitee.com (1.912156ms)
+  ✔ accepts configured hosts only and keeps HTTP ports in the host identity (0.18362ms)
+  ✔ rejects non-Gitee, malformed, and nested remote URLs (0.122129ms)
+  ✔ parses pull request web URLs with trailing paths, queries, and fragments (0.273184ms)
+  ✔ rejects non-pull-request, zero-number, and non-served URLs (0.116827ms)
+  ✔ builds canonical change request and file URLs, round-tripping parsed URLs (0.43886ms)
+  ✔ normalizes hosts to lowercase and resolves custom hosts (0.122834ms)
+  ✔ builds canonical keys matching the DSH 0.3.0-rc.2 format (0.101079ms)
+  ✔ encodes file paths segment by segment and rejects unsafe paths (0.149977ms)
+  ✔ recognizes full SHA-1 and SHA-256 commit names (0.18018ms)
+  ✔ parses remotes independently of the provider instance (0.135214ms)
+✔ remote and pull request URLs (5.539119ms)
+ℹ tests 77
+ℹ suites 11
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1807.499725

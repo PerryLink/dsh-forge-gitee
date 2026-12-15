@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gitee change requests",
+    "description": "Read Gitee pull requests for the forge registry through Gitee API v5: status, checks, diffs, files, and descriptions."
+  }
+}

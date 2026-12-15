@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gitee 变更请求",
+    "description": "通过 Gitee API v5 为 forge 注册表读取 Gitee Pull Request：状态、检查、差异、文件与描述。"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "capturedAtApprox": "2026-12-15T18:11:00+08:00 to 2026-12-15T18:17:00+08:00 (development-time manual read-only probes)",
+  "auth": "none: no token, no Authorization header, no access_token parameter",
+  "note": "Manual curl probes made during development, before the shared unauthenticated IP reached its rate limit. They are recorded here because scripts/public-probe.mjs could not reproduce them at 18:26/18:29 (403 Rate Limit Exceeded, see public-probe.json). These are observations, not an automated test.",
+  "targets": [
+    "oschina/git-osc#14",
+    "oschina/git-osc#11",
+    "mindspore/mindspore#91606",
+    "src-openeuler/openssl#487",
+    "openharmony/docs#95569"
+  ],
+  "observations": {
+    "pullRequestDetail": {
+      "oschina/git-osc#14": {
+        "state": "closed",
+        "draft": false,
+        "mergeable": true,
+        "can_merge_check": false,
+        "merged_at": null,
+        "closed_at": "2022-02-01T22:47:57+08:00",
+        "head": { "ref": "master", "shaLength": 40 },
+        "base": { "ref": "master", "shaLength": 40 },
+        "labels": [],
+        "topLevelKeys": [
+          "id", "url", "html_url", "diff_url", "patch_url", "issue_url", "commits_url", "review_comments_url", "review_comment_url",
+          "comments_url", "number", "close_related_issue", "prune_branch", "state", "assignees_number", "testers_number", "assignees",
+          "testers", "milestone", "labels", "locked", "created_at", "updated_at", "closed_at", "draft", "merged_at", "security_hole",
+          "mergeable", "can_merge_check", "_links", "user", "ref_pull_requests", "title", "body", "head", "base"
+        ]
+      },
+      "mindspore/mindspore#91606": {
+        "state": "open",
+        "draft": false,
+        "mergeable": true,
+        "can_merge_check": false,
+        "head": { "ref": "hyper_offload_pynative", "shaLength": 40, "repoFullName": "liangzhibo/mindspore" },
+        "base": { "ref": "master", "shaLength": 40, "repoFullName": "mindspore/mindspore" },
+        "labelsShape": "array of objects with name and color (for example color 20c22e)",
+        "headRepoShape": "object with full_name; a bare string head.repo was also handled defensively by the provider",
+        "closingIssuesNote": "GET /pulls/91606/issues returned an Issue whose number was the string IDLRGL, which cannot be represented in DSH ChangeRequestIssue.number: number"
+      },
+      "oschina/git-osc#11": {
+        "state": "merged",
+        "merged_at": "2020-12-04T17:47:17+08:00",
+        "closed_at": "2020-12-04T17:47:17+08:00",
+        "head": { "ref": "cjx/fix_adjust_mayun_2_gitee", "shaLength": 40 }
+      }
+    },
+    "pullRequestList": {
+      "oschina/git-osc": "state=open returned 0 items; state=closed returned items; state=merged returned merged items",
+      "mindspore/mindspore": "state=open returned items; response headers included total_count: 283, total_page: 142, X-RateLimit-Limit: 60",
+      "headFilter": "head=branch and head=username:branch both matched in probes; the provider uses a bare head branch and filters head.ref plus head.repo client-side"
+    },
+    "files": {
+      "oschina/git-osc#14": {
+        "count": 1,
+        "filename": "_includes/footer.html",
+        "additionsType": "string",
+        "additions": "1",
+        "deletionsType": "string",
+        "deletions": "0",
+        "patchType": "object",
+        "patchKeys": ["diff"],
+        "patchDiffStartsWith": "@@ -1,6 +1,7 @@"
+      },
+      "note": "per_page and page were ignored on /files in probes; all files arrived in one response"
+    },
+    "checkRuns": {
+      "shape": { "total_count": 0, "check_runs": [] },
+      "observedFor": ["mindspore/mindspore#91606", "src-openeuler/openssl#487", "openharmony/docs#95569"],
+      "note": "Non-empty check_runs were not observed on public samples; the provider maps the documented CheckRun fields and both envelope and array shapes"
+    },
+    "comments": {
+      "mindspore/mindspore#91606": "GET /pulls/91606/comments returned pr_comment items with resolved: null; not read by this MVP"
+    },
+    "repository": {
+      "oschina/git-osc": { "default_branch": "master", "pull_requests_enabled": false },
+      "note": "Repository objects include default_branch, assignees_number and testers_number; no merge-method allow-list was exposed"
+    },
+    "rateLimit": {
+      "unauthenticatedHeader": "X-RateLimit-Limit: 60",
+      "afterManyProbes": "HTTP 403, body '403 Forbidden (Rate Limit Exceeded)' (text/plain)",
+      "currentProbe": "public-probe.json recorded the same 403 at 18:26 and 18:29 +08:00"
+    }
+  }
+}

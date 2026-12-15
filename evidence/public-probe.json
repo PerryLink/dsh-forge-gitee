@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-15T10:26:12.510Z",
+  "auth": "none (no token, no Authorization header, no access_token parameter)",
+  "base": "https://gitee.com/api/v5",
+  "target": "oschina/git-osc#14",
+  "results": {
+    "pullRequest": {
+      "status": 403,
+      "text": "403 Forbidden (Rate Limit Exceeded)",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null
+      }
+    },
+    "files": "skipped: pull request detail did not answer",
+    "checkRuns": "skipped: pull request detail did not answer",
+    "repository": {
+      "status": 403
+    }
+  },
+  "observations": [
+    "The mock fixtures follow these live shapes: head/base objects carry repo.full_name, file additions/deletions are numeric strings, patch is { diff }, and check runs arrive as { total_count, check_runs }.",
+    "Unauthenticated calls carry a low X-RateLimit-Limit header; the provider recommends a token for polling. This probe sends none.",
+    "At the time of probing, public PRs measured in this workspace had can_merge_check=false even when mergeable=true; the provider treats can_merge_check as Gitee's merge-gate result for mergeReady."
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "generatedAt": "2026-12-15T10:29:58.229Z",
+  "provider": {
+    "forge": "gitee",
+    "label": "Gitee",
+    "changeRequestNoun": "pull-request",
+    "hosts": [
+      "gitee.com"
+    ],
+    "snapshotBatchSize": 8
+  },
+  "mock": {
+    "target": "loopback only (127.0.0.1); no gitee.com request was made",
+    "host": "127.0.0.1",
+    "port": 45929,
+    "auth": "mock token sent and redacted; token value never recorded",
+    "requestCount": 19
+  },
+  "dshIntegration": {
+    "available": true,
+    "forgeVersion": "0.3.0-rc.2",
+    "describe": {
+      "forge": "gitee",
+      "label": "Gitee",
+      "changeRequestNoun": "pull-request"
+    },
+    "watch": {
+      "key": "gitee:gitee.com/acme/widgets#7",
+      "keyMatchesRegistry": true,
+      "title": "Add widgets demo",
+      "state": "open",
+      "mergeReady": true,
+      "checksRollup": "pending",
+      "latestMatches": true
+    },
+    "unsupportedReadActivity": {
+      "code": "unsupported",
+      "message": "This provider does not read activity"
+    }
+  },
+  "results": {
+    "mapping": {
+      "remoteHttps": {
+        "forge": "gitee",
+        "host": "gitee.com",
+        "owner": "acme",
+        "name": "widgets"
+      },
+      "remoteSsh": {
+        "forge": "gitee",
+        "host": "gitee.com",
+        "owner": "acme",
+        "name": "widgets"
+      },
+      "changeRequestUrl": {
+        "repository": {
+          "forge": "gitee",
+          "host": "gitee.com",
+          "owner": "acme",
+          "name": "widgets"
+        },
+        "number": 7
+      },
+      "canonicalUrl": "https://gitee.com/acme/widgets/pulls/7",
+      "fileUrl": "https://gitee.com/acme/widgets/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/my%20file.md"
+    },
+    "snapshots": {
+      "openReady": {
+        "ref": {
+          "repository": {
+            "forge": "gitee",
+            "host": "gitee.com",
+            "owner": "acme",
+            "name": "widgets"
+          },
+          "number": 7
+        },
+        "url": "https://gitee.com/acme/widgets/pulls/7",
+        "title": "Add widgets demo",
+        "state": "open",
+        "draft": false,
+        "author": "widget-maker",
+        "headBranch": "feature/demo",
+        "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "baseBranch": "main",
+        "baseSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "additions": 5,
+        "deletions": 1,
+        "mergeability": "mergeable",
+        "mergeReady": true,
+        "mergeMethods": [
+          "merge",
+          "squash",
+          "rebase"
+        ],
+        "branchUpdates": [],
+        "reviewDecision": "none",
+        "reviewers": [
+          {
+            "kind": "user",
+            "login": "reviewer-one",
+            "avatarUrl": "https://gitee.com/assets/avatars/reviewer-one.png",
+            "requested": true,
+            "codeOwner": false,
+            "verdict": null,
+            "reviewedSha": null
+          }
+        ],
+        "reviewersTruncated": false,
+        "canRequestReviews": false,
+        "checks": [
+          {
+            "name": "build",
+            "state": "success",
+            "url": "https://gitee.com/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#check-run-1001",
+            "workflow": null,
+            "startedAt": "2026-12-14T09:00:00+08:00",
+            "completedAt": "2026-12-14T09:05:00+08:00",
+            "rerun": null
+          },
+          {
+            "name": "unit tests",
+            "state": "failure",
+            "url": "https://gitee.com/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#check-run-1002",
+            "workflow": null,
+            "startedAt": "2026-12-14T09:00:00+08:00",
+            "completedAt": "2026-12-14T09:06:00+08:00",
+            "rerun": null
+          },
+          {
+            "name": "lint",
+            "state": "pending",
+            "url": "https://gitee.com/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#check-run-1003",
+            "workflow": null,
+            "startedAt": null,
+            "completedAt": null,
+            "rerun": null
+          }
+        ],
+        "checksRollup": "pending",
+        "checksTruncated": false,
+        "canRerunChecks": false,
+        "unresolvedThreads": 0,
+        "threadsTruncated": false,
+        "closingIssues": [],
+        "closingIssuesTruncated": false,
+        "updatedAt": "2026-12-14T10:00:00+08:00",
+        "closedAt": null
+      },
+      "draftConflicting": {
+        "ref": {
+          "repository": {
+            "forge": "gitee",
+            "host": "gitee.com",
+            "owner": "acme",
+            "name": "widgets"
+          },
+          "number": 8
+        },
+        "url": "https://gitee.com/acme/widgets/pulls/8",
+        "title": "WIP draft widgets",
+        "state": "open",
+        "draft": true,
+        "author": "widget-maker",
+        "headBranch": "draft/wip",
+        "headSha": "cccccccccccccccccccccccccccccccccccccccc",
+        "baseBranch": "main",
+        "baseSha": "dddddddddddddddddddddddddddddddddddddddd",
+        "additions": 1,
+        "deletions": 0,
+        "mergeability": "conflicting",
+        "mergeReady": false,
+        "mergeMethods": [
+          "merge",
+          "squash",
+          "rebase"
+        ],
+        "branchUpdates": [],
+        "reviewDecision": "none",
+        "reviewers": [
+          {
+            "kind": "user",
+            "login": "reviewer-two",
+            "avatarUrl": "https://gitee.com/assets/no_portrait.png",
+            "requested": true,
+            "codeOwner": false,
+            "verdict": null,
+            "reviewedSha": null
+          }
+        ],
+        "reviewersTruncated": true,
+        "canRequestReviews": false,
+        "checks": [
+          {
+            "name": "build",
+            "state": "success",
+            "url": "https://gitee.com/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#check-run-2001",
+            "workflow": null,
+            "startedAt": "2026-12-14T09:00:00+08:00",
+            "completedAt": "2026-12-14T09:05:00+08:00",
+            "rerun": null
+          },
+          {
+            "name": "docs",
+            "state": "success",
+            "url": "https://gitee.com/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#check-run-2002",
+            "workflow": null,
+            "startedAt": "2026-12-14T09:00:00+08:00",
+            "completedAt": "2026-12-14T09:05:00+08:00",
+            "rerun": null
+          }
+        ],
+        "checksRollup": "success",
+        "checksTruncated": false,
+        "canRerunChecks": false,
+        "unresolvedThreads": 0,
+        "threadsTruncated": false,
+        "closingIssues": [],
+        "closingIssuesTruncated": false,
+        "updatedAt": "2026-12-13T10:00:00+08:00",
+        "closedAt": null
+      },
+      "missingPullRequest": {
+        "code": "not-found",
+        "message": "Not Found Pull Request"
+      }
+    },
+    "diff": {
+      "text": "diff --git a/src/app.js b/src/app.js\n--- a/src/app.js\n+++ b/src/app.js\n@@ -1,3 +1,5 @@\n const app = createApp()\n+const debug = true\n+app.use(logger)\n app.listen(port)\n-export default app\n+export default { app, debug }\ndiff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n@@ -1,2 +1,4 @@\n # Widgets\n+\n+See the demo.\n",
+      "staleCheck": {
+        "code": "stale",
+        "message": "the pull request head moved from 9999999999999999999999999999999999999999 to aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "fileText": "Spaced path content\n",
+    "description": {
+      "body": "## Summary\n\nAdds **widgets** demo.\n",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "1f883d"
+        },
+        {
+          "name": "needs-review",
+          "color": "fbca04"
+        }
+      ],
+      "labelsTruncated": false,
+      "images": {},
+      "imagesExpireAt": null,
+      "createdAt": "2026-12-10T09:00:00+08:00"
+    },
+    "findByHead": [
+      {
+        "repository": {
+          "forge": "gitee",
+          "host": "gitee.com",
+          "owner": "acme",
+          "name": "widgets"
+        },
+        "number": 7
+      }
+    ],
+    "readiness": {
+      "state": "ready",
+      "message": null,
+      "signIn": null
+    },
+    "actions": {
+      "markReady": {
+        "result": "accepted (undefined)",
+        "draftAfter": false
+      },
+      "merge": {
+        "result": "accepted (undefined)",
+        "stateAfter": "merged"
+      }
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/8",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/999",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 404,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7/files",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/8/files",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/check-runs",
+      "query": {
+        "page": "1",
+        "per_page": "100",
+        "pull_request_id": "900007",
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/commits/cccccccccccccccccccccccccccccccccccccccc/check-runs",
+      "query": {
+        "page": "1",
+        "per_page": "100",
+        "pull_request_id": "900008",
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7/files",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/contents/docs/my%20file.md",
+      "query": {
+        "ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls",
+      "query": {
+        "state": "open",
+        "head": "feature/demo",
+        "sort": "created",
+        "direction": "desc",
+        "per_page": "20",
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/user",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/8",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/acme/widgets/pulls/8",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {
+        "draft": "false"
+      },
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "GET",
+      "path": "/repos/acme/widgets/pulls/7",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {},
+      "status": 200,
+      "auth": "query"
+    },
+    {
+      "method": "PUT",
+      "path": "/repos/acme/widgets/pulls/7/merge",
+      "query": {
+        "access_token": "[redacted]"
+      },
+      "body": {
+        "merge_method": "squash"
+      },
+      "status": 200,
+      "auth": "query"
+    }
+  ],
+  "assertions": {
+    "tokenAbsentFromEvidence": true,
+    "snapshotsMatchExpectedStatus": true,
+    "diffHasABPrefixes": true,
+    "staleDiffDetected": true,
+    "actionWritesApplied": true
+  }
+}
