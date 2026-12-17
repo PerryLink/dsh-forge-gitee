@@ -26,7 +26,7 @@ const signal = new AbortController().signal
 const server = await new MockGiteeServer().start()
 try {
   // ---------------------------------------------------------------------------------------------
-  // Phase 1: real DSH 0.3.0-rc.2 ForgeService + Cordis plugin, watching through ctx.forge.
+  // Phase 1: real DSH 0.3.0-rc.3 ForgeService + Cordis plugin, watching through ctx.forge.
   // ---------------------------------------------------------------------------------------------
   let dshIntegration = { available: dshAvailable, forgeVersion: dshForgeVersion }
   if (dshAvailable) {

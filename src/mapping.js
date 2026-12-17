@@ -1,4 +1,4 @@
-/** Pure mapping from Gitee API v5 payloads onto DSH 0.3.0-rc.2 forge values. */
+/** Pure mapping from Gitee API v5 payloads onto DSH 0.3.0-rc.3 forge values. */
 
 import { isCommit } from './urls.js'
 

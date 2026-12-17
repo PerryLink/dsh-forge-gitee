@@ -1,5 +1,7 @@
 # Evidence — `dsh-forge-gitee`
 
+> **Update (2026-12-17):** the saved artifacts below were captured on 2026-12-15 against DSH `0.3.0-rc.2` and are kept as historical evidence. The code, tests, and root README were revalidated against DSH `0.3.0-rc.3` on 2026-12-17 (`npm test`: 77/77). Artifacts were not regenerated; the profile smoke remains subject to the documented local Windows-`dsh`/WSL binding limitation.
+
 All automated evidence is loopback-only: the mock server binds `127.0.0.1` on an ephemeral
 port, and no test sends a request to `gitee.com`. The optional public probe sends **no**
 credentials and is not part of `npm test`.

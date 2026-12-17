@@ -1,5 +1,5 @@
 /**
- * Integration test against the real DeepSeek Harness 0.3.0-rc.2 `ForgeService` and Cordis
+ * Integration test against the real DeepSeek Harness 0.3.0-rc.3 `ForgeService` and Cordis
  * runtime in a local checkout. The provider still talks only to the loopback mock server;
  * nothing is installed into a real profile and no checkout file is modified.
  */
@@ -46,9 +46,9 @@ async function mountPlugin(config = {}) {
   return ctx
 }
 
-describe('real DSH ForgeService integration (0.3.0-rc.2)', { skip: skipReason }, () => {
-  it('loads the checkout forge registry at 0.3.0-rc.2', () => {
-    assert.equal(dshForgeVersion, '0.3.0-rc.2')
+describe('real DSH ForgeService integration (0.3.0-rc.3)', { skip: skipReason }, () => {
+  it('loads the checkout forge registry at 0.3.0-rc.3', () => {
+    assert.equal(dshForgeVersion, '0.3.0-rc.3')
   })
 
   it('registers through Cordis, describes the family, and maps remotes, URLs, and keys', async () => {

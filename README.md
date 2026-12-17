@@ -3,17 +3,17 @@
 > **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-forge-gitee 已发布；npm https://www.npmjs.com/package/dsh-forge-gitee 尚未发布（当前 NPM_TOKEN 无效；首版需有效 token 或网页手动发布，OIDC 需包已存在）。
 
 
-> DeepSeek Harness **0.3.0-rc.2** 的 Gitee（`gitee.com`）forge provider MVP。
+> DeepSeek Harness **0.3.0-rc.3** 的 Gitee（`gitee.com`）forge provider MVP。
 > **交付形态：provider 库 + Cordis 插件包装**；**未发布 npm、未 git push、未修改 DSH 官方仓、未改动真实 `~/.dsh`**。
-> 本文所有“已实现/已验证”均以本地 mock 测试与真实 DSH 0.3.0-rc.2 `ForgeService` 集成测试为依据；未在真实 Gitee 账号上验证写操作（无凭据）。
+> 本文所有“已实现/已验证”均以本地 mock 测试与真实 DSH 0.3.0-rc.3 `ForgeService` 集成测试为依据；未在真实 Gitee 账号上验证写操作（无凭据）。
 
 ---
 
 ## 0. 结论速览
 
-- **官方只有 GitHub / GitLab**：`docs/subsystems/forge.md:5` 与 `packages/experimental/` 现状一致（checkout `5cbf6b8d61`，版本 `0.3.0-rc.2`）。
+- **官方只有 GitHub / GitLab**：`docs/subsystems/forge.md:5` 与 `packages/experimental/` 现状一致（checkout `d87fa15ef2`，版本 `0.3.0-rc.3`）。
 - **Gitee 仍是空白**：npm 仅有占位包 `dsh-gitee@0.0.1`（“name reserved; first release in development”），`dsh-forge-gitee` 404；未发现现成 Gitee forge provider。**继续建设，不重复。**
-- **Gitea / 其他现状**：Gitea/Forgejo 有 2 个 0★ 的 registry provider，但都锁在 0.2.x（不兼容 0.3.0-rc.2）；Bitbucket 未发现 registry provider；Azure 新出现一个 0★ 只读仓；GitCode 的 `dsh-forge-gitcode` 是另一平台且 `<0.3`（详见 §1）。
+- **Gitea / 其他现状**：Gitea/Forgejo 有 2 个 0★ 的 registry provider，但都锁在 0.2.x（不兼容 0.3.x）；Bitbucket 未发现 registry provider；Azure 新出现一个 0★ 只读仓；GitCode 的 `dsh-forge-gitcode` 是另一平台且 `<0.3`（详见 §1）。
 - **实现范围**：`ForgeProvider` 的**全部必需方法** + 可选 `readDescription`、`fetchChecks`、`snapshotBatchSize`；`markReady` 与 `merge` 写操作经 mock 验证。`viewer/listForViewer`、review 写回、提交/比较、viewed、activity 等未实现（§2.2 全表）。
 - **测试**：`npm test` **77/77 通过**（11 个 suite；mock 仅访问 `127.0.0.1`；含真实 DSH `ForgeService` + Cordis 集成测试 8 项）。
 - **证据**：`evidence/mock-evidence.json`（19 条脱敏 mock 请求 + DSH watch 结果 + 5 项断言）；`evidence/test-output.txt`；隔离 `DSH_HOME` 的 bundle 安装/`--dump-config` 冒烟见 `evidence/dsh-profile-smoke.txt`。
@@ -21,7 +21,7 @@
 
 ---
 
-## 1. 核实结论（2026-12-15，DSH 0.3.0-rc.2）
+## 1. 核实结论（2026-12-15 调研；2026-12-17 复核 DSH 0.3.0-rc.3）
 
 ### 1.1 官方
 
@@ -29,7 +29,7 @@
 |---|---|---|
 | 注册表 | `@deepseek-ai/dsh-experimental-forge`（`ctx.forge`，`ForgeProvider` 接口很厚） | `packages/experimental/forge/src/types.ts`、`src/index.ts` |
 | 官方 provider | **只有** GitHub（`@deepseek-ai/dsh-experimental-forge-github`）与 GitLab（`@deepseek-ai/dsh-forge-gitlab`） | `docs/subsystems/forge.md:5`；`packages/experimental/forge-github`、`forge-gitlab` |
-| DSH 版本 | `0.3.0-rc.2`（`dsh --version`；checkout HEAD `5cbf6b8d61`） | 本机实测 |
+| DSH 版本 | `0.3.0-rc.3`（`dsh --version`；checkout HEAD `d87fa15ef2`） | 本机实测 |
 | Gitee / Bitbucket / Azure | 官方 `packages/experimental/` 无对应 provider | 目录与文档核实 |
 
 ### 1.2 社区现状（npm registry + GitHub 仓库检索，2026-12-15）
@@ -37,7 +37,7 @@
 | 平台 | 现状（核实结果） | 是否可复用 |
 |---|---|---|
 | **Gitee** | `dsh-gitee@0.0.1` 仅占位（描述：`Gitee (码云) bridge for dsh agents - name reserved; first release in development.`）；`dsh-forge-gitee` npm 404；GitHub `dsh forge gitee` 仅命中无关的 `wodaimnd/multi-platform-releaser` | **无完整 provider → 本项目填补空白** |
-| **Gitea / Forgejo** | `@dungsil/dsh-plugin-forge-gitea@0.2.0`、`@dungsil/dsh-plugin-forge-forgejo@0.2.0`（0★，2026-11-22；`engines.dsh: ^0.2.2-rc.1`，peer 仅到 `0.2.3-alpha.2`，**不是 0.3.0-rc.2**）；另有 `Asio-O/dsh-forge-gitea`（0★，2026-12-15 新建，npm 未见） | 已有 2 家 0★，不重复造 |
+| **Gitea / Forgejo** | `@dungsil/dsh-plugin-forge-gitea@0.2.0`、`@dungsil/dsh-plugin-forge-forgejo@0.2.0`（0★，2026-11-22；`engines.dsh: ^0.2.2-rc.1`，peer 仅到 `0.2.3-alpha.2`，**不是 0.3.x**）；另有 `Asio-O/dsh-forge-gitea`（0★，2026-12-15 新建，npm 未见） | 已有 2 家 0★，不重复造 |
 | **GitCode** | `dsh-forge-gitcode@0.2.3`（2026-12-12；`engines.dsh: >=0.2.2-rc.1 <0.3`，不兼容 0.3.0） | 另一个平台，不是 Gitee |
 | **Bitbucket** | npm 搜索 `dsh forge` 与 GitHub 搜索 `dsh forge bitbucket` 均未发现 registry provider | 无 |
 | **Azure DevOps** | `yishao1224-design/dsh-forge-azure`（0★，2026-11-23，**只读** Azure Repos provider；`dsh-forge-azure` npm 404） | 有 1 个新仓库（比 12-14 调研“无”有更新），但不是 Gitee |
@@ -49,7 +49,7 @@
 
 ### 1.3 为什么继续做 Gitee
 
-Gitee 是中文区主要代码托管平台之一，但在 DSH 0.3.0-rc.2 的 forge provider 生态里只有名字占位、没有能注册到 `ctx.forge` 的实现。本包优先实现**能稳定跑通读路径**（状态 / head / mergeable / draft / checks / diff / 文件 / 描述 / 按分支查找）与**最小写路径**（`markReady`、`merge`），并把无法可靠映射的字段显式留空或标为未实现，避免“看起来能接、实际假数据”。
+Gitee 是中文区主要代码托管平台之一，但在 DSH 0.3.0-rc.3 的 forge provider 生态里只有名字占位、没有能注册到 `ctx.forge` 的实现。本包优先实现**能稳定跑通读路径**（状态 / head / mergeable / draft / checks / diff / 文件 / 描述 / 按分支查找）与**最小写路径**（`markReady`、`merge`），并把无法可靠映射的字段显式留空或标为未实现，避免“看起来能接、实际假数据”。
 
 ---
 
@@ -59,7 +59,7 @@ Gitee 是中文区主要代码托管平台之一，但在 DSH 0.3.0-rc.2 的 for
 
 ```text
 forge-gitee/
-├── package.json                 # DSH bundle 清单（engines.dsh ^0.3.0-rc.2；零依赖）
+├── package.json                 # DSH bundle 清单（engines.dsh ^0.3.0-rc.3；零依赖）
 ├── cordis.patch.yml             # bundle patch：仅插入 provider 行（需注册表已启用）
 ├── cordis.forge-registry.patch.yml  # 可选 overlay：仅插入 forge 注册表行（独立使用）
 ├── locale/{en,zh}.json          # Plugins 页 meta.title / meta.description
@@ -72,7 +72,7 @@ forge-gitee/
 │   ├── failures.js              # 读/写失败 → ForgeFailure / ForgeActionFailure
 │   ├── mapping.js               # Gitee → DSH 快照/检查/描述/补丁的纯映射
 │   ├── urls.js                  # remote / PR URL 解析、路径编码、校验
-│   └── keys.js                  # changeRequestKey（与 DSH 0.3.0-rc.2 对齐）
+│   └── keys.js                  # changeRequestKey（与 DSH 0.3.0-rc.3 对齐）
 ├── test/
 │   ├── mock-gitee.mjs           # 回环 mock Gitee API v5（失败/延迟/合并竞态注入）
 │   ├── fixtures.mjs             # 依据实测响应构造的 fixtures
@@ -80,7 +80,7 @@ forge-gitee/
 │   ├── mapping.test.mjs
 │   ├── provider.test.mjs        # 快照/失败/缓存/分页/diff/fileText/描述/abort
 │   ├── actions.test.mjs         # readiness/findByHead/markReady/merge
-│   ├── plugin.test.mjs          # 真实 DSH ForgeService 0.3.0-rc.2 + Cordis 集成
+│   ├── plugin.test.mjs          # 真实 DSH ForgeService 0.3.0-rc.3 + Cordis 集成
 │   └── dsh-host.mjs             # 定位本地 DSH checkout（DSH_ROOT 可覆盖）
 ├── scripts/
 │   ├── run-evidence.mjs         # 跑 mock 并写脱敏证据
@@ -95,7 +95,7 @@ forge-gitee/
 └── LICENSE
 ```
 
-### 2.2 方法矩阵（对照 DSH 0.3.0-rc.2 `ForgeProvider`）
+### 2.2 方法矩阵（对照 DSH 0.3.0-rc.3 `ForgeProvider`）
 
 | `ForgeProvider` 方法 | 本包 | Gitee API v5 / 说明 |
 |---|---|---|
@@ -154,10 +154,10 @@ forge-gitee/
 
 ### 2.4 与 DSH 插件 API 的匹配说明（不伪造集成）
 
-- **契约**：本包按 `@deepseek-ai/dsh-experimental-forge` **0.3.0-rc.2** 的 `ForgeProvider` 实现；**所有必需方法齐全**，仅省略部分可选方法（§2.2）。
-- **键一致**：`changeRequestKey` 复制自 DSH 0.3.0-rc.2 `keys.ts` 的格式（`<forge>:<host>/<owner>/<name>#<number>`，全小写）；`test/plugin.test.mjs` 直接用 checkout 编译产物里的 `changeRequestKey` 做对照，并在真实 `ctx.forge.watch` 中验证 key 命中。
+- **契约**：本包按 `@deepseek-ai/dsh-experimental-forge` **0.3.0-rc.3** 的 `ForgeProvider` 实现；**所有必需方法齐全**，仅省略部分可选方法（§2.2）。
+- **键一致**：`changeRequestKey` 复制自 DSH 0.3.0-rc.3 `keys.ts` 的格式（`<forge>:<host>/<owner>/<name>#<number>`，全小写）；`test/plugin.test.mjs` 直接用 checkout 编译产物里的 `changeRequestKey` 做对照，并在真实 `ctx.forge.watch` 中验证 key 命中。
 - **插件包装**：`src/index.js` 导出 Cordis 插件形式（`name`、`inject: ['forge']`、`apply`），`apply` 内 `ctx.forge.register(new GiteeProvider(config))`；dispose 时由 Cordis effect 自动注销（集成测试验证）。
-- **不是官方内置**：没有修改 `/home/yy/deepseek-harness`，没有把 provider 合入官方 `forge-github`/`forge-gitlab`/`forge-bundle`；`engines.dsh: ^0.3.0-rc.2`，`private: true`。它是**外部 bundle/库**。
+- **不是官方内置**：没有修改 `/home/yy/deepseek-harness`，没有把 provider 合入官方 `forge-github`/`forge-gitlab`/`forge-bundle`；`engines.dsh: ^0.3.0-rc.3`，`private: true`。它是**外部 bundle/库**。
 - **集成证据**：`test/plugin.test.mjs` 使用 checkout 中**真实编译的 `ForgeService` 与 Cordis**，通过 mock Gitee 完成注册、`describe`、URL 映射、`watch` 轮询、`diff`/`fileText`/`readDescription`/`fetchChecks`/`markReady`/`merge`，并断言所有未实现能力返回 `unsupported`/`failed`。
 
 ### 2.5 写操作语义
@@ -180,7 +180,7 @@ forge-gitee/
 
 ### 3.1 前提
 
-- DSH **0.3.0-rc.2**（`package.json` 的 `engines.dsh` 为 `^0.3.0-rc.2`），Node >= 24.9。
+- DSH **0.3.0-rc.3**（`package.json` 的 `engines.dsh` 为 `^0.3.0-rc.3`），Node >= 24.9。
 - profile 中必须启用 forge 注册表 `@deepseek-ai/dsh-experimental-forge`（`ctx.forge`）。
 
 两种组合方式（**二选一，不要同时插入同一个 `forge` id**；DSH Loader 会拒绝重复 id）：
@@ -305,7 +305,7 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 
 - `DSH_ROOT` 默认 `/home/yy/deepseek-harness`；可用环境变量覆盖。找不到 checkout 时，集成 suite 跳过，其余 69 项仍运行。
 - 所有测试只访问 `127.0.0.1` 随机端口；**不访问真实 Gitee**；fixtures 中的 token 是假值。
-- 集成测试直接加载 checkout 的 `packages/experimental/forge/lib/index.js`（0.3.0-rc.2 编译产物）与 `vendor/cordis`，不安装/不修改 checkout。
+- 集成测试直接加载 checkout 的 `packages/experimental/forge/lib/index.js`（0.3.0-rc.3 编译产物）与 `vendor/cordis`，不安装/不修改 checkout。
 
 ### 4.2 覆盖点（77 项）
 
@@ -315,7 +315,7 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 | `test/mapping.test.mjs`（14） | check 状态/结论、rollup、check-runs 两种响应形状、文件增删求和、统一补丁（新增/删除/重命名/too_large/缺 patch）、标签颜色、状态/mergeability、reviewer 截断、畸形快照拒绝、描述、诊断脱敏 |
 | `test/provider.test.mjs`（26） | 快照全字段、draft/conflicting、merged/closed、多 ref 隔离、缺失/未服务 host、缓存（head 变化重读 files）、100 条 preview 截断 + `fetchChecks` 分页、401/403/429/500/非 JSON/畸形 payload、files/check-runs 失败、不可达 API、diff（精确补丁/stale/base/new file/too_large/404）、fileText（base64/空格路径/目录/404/超限/非法路径）、readDescription（截断/坏时间/404）、配置校验、环境变量 token、Bearer 模式、abort（fetch / 预中止 / check-runs） |
 | `test/actions.test.mjs`（18） | readiness（ready/无 token/坏 token/未配置 host/500/403 限流/不可达）、findByHead（fork 排除/默认分支不请求列表/他仓/关闭/异常/abort/限流）、markReady（PATCH/已就绪不写/无 token/坏 token/404/500→unknown/403/422/仍为草稿）、merge（成功/stale 前置/非法 method/非法 sha/非 open/已合并/无 token/坏 token/冲突 4xx→failed/拒绝后 head 移动→stale/500 同 head→unknown/500 但已合并→成功/回读也失败→unknown） |
-| `test/plugin.test.mjs`（8） | **真实 DSH 0.3.0-rc.2 `ForgeService` + Cordis**：版本、注册/describe/URL/keys、`ctx.forge.watch` 轮询与 `latest`、读写委托、未实现能力逐项返回 `unsupported`/`failed`、fiber dispose 注销、配置校验、无 token 公共读 + readiness unauthenticated |
+| `test/plugin.test.mjs`（8） | **真实 DSH 0.3.0-rc.3 `ForgeService` + Cordis**：版本、注册/describe/URL/keys、`ctx.forge.watch` 轮询与 `latest`、读写委托、未实现能力逐项返回 `unsupported`/`failed`、fiber dispose 注销、配置校验、无 token 公共读 + readiness unauthenticated |
 
 ### 4.3 证据文件
 
@@ -325,6 +325,7 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 - `evidence/public-probe-observations.json`：开发时（限流前）人工只读探测的记录，确认了 fixtures 所模拟的形状：PR `head`/`base` 带 `repo.full_name`、files 的 `additions`/`deletions` 为字符串、`patch` 为 `{diff}`、check-runs 为 `{total_count, check_runs}`、issue `number` 为字符串、`X-RateLimit-Limit: 60` 与后续 403。
 - `evidence/dsh-profile-smoke.txt`：隔离 `DSH_HOME` 的 bundle 安装与配置合成记录；boot 未完成的原因（本机 Windows npm `dsh` 在 WSL 缺 Linux native binding，HCB-030 已记录）。
 - 详细说明见 `evidence/README.md`。
+- 以上证据文件为 2026-12-15 在 DSH `0.3.0-rc.2` 上采集的历史快照；2026-12-17 在 `0.3.0-rc.3` 上复跑 `npm test` **77/77 通过**，未重新生成这些证据文件。
 
 ### 4.4 真实 Gitee 只读探测记录（开发时人工核实，非测试）
 
@@ -402,7 +403,7 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 
 ## 7. 参考来源
 
-- DSH 官方（本机 checkout `/home/yy/deepseek-harness`，0.3.0-rc.2，`5cbf6b8d61`）：
+- DSH 官方（本机 checkout `/home/yy/deepseek-harness`，0.3.0-rc.3，`d87fa15ef2`）：
   - `docs/subsystems/forge.md`（Providers and change requests；Cordis API；snapshot 类型）
   - `packages/experimental/forge/src/{index.ts,types.ts,keys.ts}`、`README.md`
   - `packages/experimental/forge-github/`、`packages/experimental/forge-gitlab/`、`packages/experimental/forge-bundle/`
@@ -416,4 +417,4 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 
 ---
 
-*状态：MVP 定稿（2026-12-15）。未发布/未 push；供 lead 审阅后决定是否继续投入真实凭据验证、viewer/评审映射或上游化。*
+*状态：MVP 定稿（2026-12-15）；2026-12-17 复核 DSH 0.3.0-rc.3（77/77 通过）。未发布/未 push；供 lead 审阅后决定是否继续投入真实凭据验证、viewer/评审映射或上游化。*

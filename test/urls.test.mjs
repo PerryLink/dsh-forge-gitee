@@ -110,7 +110,7 @@ describe('remote and pull request URLs', () => {
     assert.equal(provider.changeRequestFromUrl('https://gitee.com/acme/widgets/pulls/1')?.repository.host, 'gitee.com')
   })
 
-  it('builds canonical keys matching the DSH 0.3.0-rc.2 format', () => {
+  it('builds canonical keys matching the DSH 0.3.0-rc.3 format', () => {
     assert.equal(
       changeRequestKey({ repository: { forge: 'gitee', host: 'GITEE.COM', owner: 'Acme', name: 'Widgets' }, number: 7 }),
       'gitee:gitee.com/acme/widgets#7',
