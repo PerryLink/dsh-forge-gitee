@@ -17,7 +17,7 @@ if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(target) || !/^\d+$/.test(number))
 }
 
 const BASE = 'https://gitee.com/api/v5'
-const HEADERS = { Accept: 'application/json', 'User-Agent': 'dsh-forge-gitee-public-probe/0.1.0' }
+const HEADERS = { Accept: 'application/json', 'User-Agent': 'dsh-forge-gitee-public-probe/0.1.1' }
 
 async function get(path) {
   const response = await fetch(`${BASE}${path}`, { headers: HEADERS, redirect: 'follow' })

@@ -1,7 +1,7 @@
 /** Minimal Gitee API v5 HTTP client with token redaction and failure classification. */
 
 /** User-Agent sent with every request. */
-const USER_AGENT = 'dsh-forge-gitee/0.1.0'
+const USER_AGENT = 'dsh-forge-gitee/0.1.1'
 
 /** Wording Gitee uses for rate-limit refusals, observed as `403 Forbidden (Rate Limit Exceeded)` and documented as HTTP 429. */
 const RATE_LIMIT = /rate[\s_-]*limit|too many requests|访问过于频繁|操作过于频繁|请求过于频繁|频率|限流|请求超限|超出.*限制/i

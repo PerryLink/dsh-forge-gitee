@@ -1,6 +1,6 @@
 {
   "name": "dsh-forge-gitee",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gitee (gitee.com) provider for the DeepSeek Harness experimental forge registry, reading pull requests through Gitee API v5.",
   "type": "module",
   "private": false,
@@ -24,6 +24,7 @@
     "cordis.patch.yml",
     "cordis.forge-registry.patch.yml",
     "icon.svg",
+    "CHANGELOG.md",
     "README.md",
     "LICENSE"
   ],

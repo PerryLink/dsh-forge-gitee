@@ -1,4 +1,4 @@
-/** Canonical change-request identity, pinned to the DSH 0.3.0-rc.3 forge registry. */
+/** Canonical change-request identity, pinned to the DSH 0.3.0-rc.3/rc.4 forge registry. */
 
 /** Forge family name stored in every repository this provider returns. */
 export const FORGE = 'gitee'
@@ -6,7 +6,7 @@ export const FORGE = 'gitee'
 /**
  * Build the canonical identity of a change request.
  *
- * This mirrors `changeRequestKey` in `@deepseek-ai/dsh-experimental-forge` 0.3.0-rc.3:
+ * This mirrors `changeRequestKey` in `@deepseek-ai/dsh-experimental-forge` 0.3.0-rc.3 and 0.3.0-rc.4 (identical):
  * `<forge>:<host>/<owner>/<name>#<number>`, lowercased. The integration test compares
  * this function with the registry's own implementation when a DSH checkout is present.
  *

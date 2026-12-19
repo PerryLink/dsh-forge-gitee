@@ -1,5 +1,5 @@
 /**
- * Gitee (gitee.com) implementation of the DeepSeek Harness 0.3.0-rc.3 `ForgeProvider` contract.
+ * Gitee (gitee.com) implementation of the DeepSeek Harness 0.3.0-rc.3/rc.4 `ForgeProvider` contract.
  *
  * Required contract methods are implemented; optional methods this MVP does not support are
  * intentionally absent from the class, so the forge registry reports them as unsupported. See
