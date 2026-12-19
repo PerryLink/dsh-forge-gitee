@@ -2,6 +2,10 @@
 
 All notable changes to `dsh-forge-gitee` are documented here.
 
+## 0.1.2 - 2026-12-19
+
+- **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
+
 ## 0.1.1 — 2026-12-18
 
 - **DeepSeek Harness `0.3.0-rc.4` compatibility:** re-verified `npm test` (77/77, 11 suites, including 8 real `ForgeService` + Cordis integration tests) against the local DSH `dsh-v0.3.0-rc.4` checkout (`9e7a095561`); the `rc.3` → `rc.4` `forge` contract files (`types.ts`, `keys.ts`) are identical.

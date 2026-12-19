@@ -1,10 +1,10 @@
 # dsh-forge-gitee
 
-> **发布状态（2026-12-18，包版本 0.1.1）**：GitHub https://github.com/PerryLink/dsh-forge-gitee 已发布；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（https://www.npmjs.com/package/dsh-forge-gitee）。首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）。2026-12-19 发布前 registry 查询为 404。
+> **发布状态（2026-12-18，包版本 0.1.2）**：GitHub https://github.com/PerryLink/dsh-forge-gitee 已发布；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（https://www.npmjs.com/package/dsh-forge-gitee）。首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）。2026-12-19 发布前 registry 查询为 404。
 
 
 > DeepSeek Harness **0.3.0-rc.3 / 0.3.0-rc.4** 的 Gitee（`gitee.com`）forge provider MVP。
-> **交付形态：provider 库 + Cordis 插件包装**；0.1.1 由 2026-12-18-rc4 发布流程推送 main/tag 并首发到 npm（本开发子代理不 push/tag/publish）；未修改 DSH 官方仓、未改动真实 `~/.dsh`。
+> **交付形态：provider 库 + Cordis 插件包装**；0.1.2 由 2026-12-18-rc4 发布流程推送 main/tag 并首发到 npm（本开发子代理不 push/tag/publish）；未修改 DSH 官方仓、未改动真实 `~/.dsh`。
 > 本文所有“已实现/已验证”均以本地 mock 测试与真实 DSH 0.3.0-rc.3 / 0.3.0-rc.4 `ForgeService` 集成测试为依据；未在真实 Gitee 账号上验证写操作（无凭据）。
 >
 > 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
@@ -14,7 +14,7 @@
 ## 0. 结论速览
 
 - **官方只有 GitHub / GitLab**：`docs/subsystems/forge.md:5` 与 `packages/experimental/` 现状一致（2026-12-18 复核时 checkout `9e7a095561`，版本 `0.3.0-rc.4`；rc.3 基线为 `d87fa15ef2`）。
-- **Gitee 仍是空白**：npm 仅有占位包 `dsh-gitee@0.0.1`（“name reserved; first release in development”），`dsh-forge-gitee` 404（2026-12-15 调研时点；0.1.1 由 2026-12-18-rc4 发布流程首发）；未发现现成 Gitee forge provider。**继续建设，不重复。**
+- **Gitee 仍是空白**：npm 仅有占位包 `dsh-gitee@0.0.1`（“name reserved; first release in development”），`dsh-forge-gitee` 404（2026-12-15 调研时点；0.1.2 由 2026-12-18-rc4 发布流程首发）；未发现现成 Gitee forge provider。**继续建设，不重复。**
 - **Gitea / 其他现状**：Gitea/Forgejo 有 2 个 0★ 的 registry provider，但都锁在 0.2.x（不兼容 0.3.x）；Bitbucket 未发现 registry provider；Azure 新出现一个 0★ 只读仓；GitCode 的 `dsh-forge-gitcode` 是另一平台且 `<0.3`（详见 §1）。
 - **实现范围**：`ForgeProvider` 的**全部必需方法** + 可选 `readDescription`、`fetchChecks`、`snapshotBatchSize`；`markReady` 与 `merge` 写操作经 mock 验证。`viewer/listForViewer`、review 写回、提交/比较、viewed、activity 等未实现（§2.2 全表）。
 - **测试**：`npm test` **77/77 通过**（11 个 suite；2026-12-18 在 DSH `0.3.0-rc.4` checkout 上复跑；mock 仅访问 `127.0.0.1`；含真实 DSH `ForgeService` + Cordis 集成测试 8 项）。
@@ -160,7 +160,7 @@ forge-gitee/
 - **契约**：本包按 `@deepseek-ai/dsh-experimental-forge` **0.3.0-rc.3** 的 `ForgeProvider` 实现（rc.3 → rc.4 的 `types.ts`/`keys.ts` diff 为空；2026-12-18 在 rc.4 checkout 真实 `ForgeService` 集成测试通过）；**所有必需方法齐全**，仅省略部分可选方法（§2.2）。
 - **键一致**：`changeRequestKey` 复制自 DSH 0.3.0-rc.3 `keys.ts` 的格式（`<forge>:<host>/<owner>/<name>#<number>`，全小写；rc.4 相同）；`test/plugin.test.mjs` 直接用 checkout 编译产物里的 `changeRequestKey` 做对照，并在真实 `ctx.forge.watch` 中验证 key 命中。
 - **插件包装**：`src/index.js` 导出 Cordis 插件形式（`name`、`inject: ['forge']`、`apply`），`apply` 内 `ctx.forge.register(new GiteeProvider(config))`；dispose 时由 Cordis effect 自动注销（集成测试验证）。
-- **不是官方内置**：没有修改 `/home/yy/deepseek-harness`，没有把 provider 合入官方 `forge-github`/`forge-gitlab`/`forge-bundle`；`engines.dsh: ^0.3.0-rc.3`（strict semver 接受 `0.3.0-rc.3` 与 `0.3.0-rc.4`），`private: false`；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing）。它是**外部 bundle/库**。
+- **不是官方内置**：没有修改 `/home/yy/deepseek-harness`，没有把 provider 合入官方 `forge-github`/`forge-gitlab`/`forge-bundle`；`engines.dsh: ^0.3.0-rc.3`（strict semver 接受 `0.3.0-rc.3` 与 `0.3.0-rc.4`），`private: false`；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing）。它是**外部 bundle/库**。
 - **集成证据**：`test/plugin.test.mjs` 使用 checkout 中**真实编译的 `ForgeService` 与 Cordis**，通过 mock Gitee 完成注册、`describe`、URL 映射、`watch` 轮询、`diff`/`fileText`/`readDescription`/`fetchChecks`/`markReady`/`merge`，并断言所有未实现能力返回 `unsupported`/`failed`。
 
 ### 2.5 写操作语义
@@ -197,7 +197,7 @@ forge-gitee/
 
 ### 3.2 作为 DSH bundle 安装（npm 首发 / 本地目录）
 
-> **0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）。本地目录安装仍可用；tag 触发发布由 `release.yml` 执行（首版前有 `npm view` bootstrap guard，见 `PUBLISHING.md`）。
+> **0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）。本地目录安装仍可用；tag 触发发布由 `release.yml` 执行（首版前有 `npm view` bootstrap guard，见 `PUBLISHING.md`）。
 
 ```bash
 # 1) 安装本地 bundle（会把目录 link 进该 profile）
@@ -385,7 +385,7 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 4. **官方 forge bundle + 本 bundle 同时启用**：未在隔离 profile 中启用官方 forge bundle 做组合测试（文档按 Loader 的 `insert` 语义与 `dsh-forge-gitcode` 模式设计；重复 `forge` id 会被 Loader 拒绝）。
 5. **DSH Web UI 面板**：未启动/未渲染验证（本机 `dsh` boot 受限于 WSL 原生 binding）；locale/icon/README 已按 DSH bundle 约定提供，但未做视觉核验。
 6. **Gitee Enterprise/自托管路径**、**Gitee API 版本变更**：未覆盖。
-7. **上游合并/发布**：未提交 PR；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）；发布由主代理流程推送 main/tag，本开发子代理不 push/tag/publish；`private: false`。
+7. **上游合并/发布**：未提交 PR；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-gitee, workflow=release.yml, environment 空, permission=publish）；发布由主代理流程推送 main/tag，本开发子代理不 push/tag/publish；`private: false`。
 
 ---
 
@@ -423,4 +423,4 @@ node scripts/public-probe.mjs         # 可选：无凭据只读公共 API（结
 
 ---
 
-*状态：MVP 定稿（2026-12-15）；2026-12-17 复核 DSH 0.3.0-rc.3、2026-12-18 复核 DSH 0.3.0-rc.4（均 77/77 通过）；版本 0.1.1 **由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing 需配置 trusted publisher）。供 lead 审阅后决定是否继续投入真实凭据验证、viewer/评审映射或上游化。*
+*状态：MVP 定稿（2026-12-15）；2026-12-17 复核 DSH 0.3.0-rc.3、2026-12-18 复核 DSH 0.3.0-rc.4（均 77/77 通过）；版本 0.1.2 **由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing 需配置 trusted publisher）。供 lead 审阅后决定是否继续投入真实凭据验证、viewer/评审映射或上游化。*
