@@ -9,7 +9,7 @@
 # Do not add a second row with id `forge` here: the Loader rejects duplicate ids,
 # so a profile that already enables the official forge bundle would fail to compose.
 - insert:
-    - id: forge-gitee
+    - id: perrylink-forge-gitee
       name: dsh-forge-gitee
       config:
         hosts:
