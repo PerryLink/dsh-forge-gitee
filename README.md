@@ -7,7 +7,7 @@ English | [简体中文](README-zh.md)
 **Gitee (`gitee.com`, API v5) forge provider for DeepSeek Harness 0.3.x — registers into `ctx.forge` to inspect pull requests, checks, diffs, and files, and execute `markReady` and `merge`.**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · MIT · Zero runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ Configure via `cordis.patch.yml` and environment variables; see [docs/configurat
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Runtime dependencies**: Zero
 - **Target forge**: Gitee (`gitee.com`, REST API v5)

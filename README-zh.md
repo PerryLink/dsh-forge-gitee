@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 0.3.x 的 Gitee（`gitee.com`，API v5）Forge 提供器——注册到 `ctx.forge`，支持拉取请求查询、检查、diff、文件读取以及 `markReady` 与 `merge` 写操作。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · MIT · 零运行时依赖
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ export GITEE_TOKEN="your-gitee-access-token"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **运行时依赖**：零依赖
 - **目标托管平台**：Gitee（`gitee.com`，REST API v5）
