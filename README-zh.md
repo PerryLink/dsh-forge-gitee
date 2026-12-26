@@ -31,10 +31,13 @@ dsh plugin --profile <name> add dsh-forge-gitee
 导出 Gitee 私人令牌：
 
 ```bash
+# macOS / Linux
 export GITEE_TOKEN="your-gitee-access-token"
+# Windows PowerShell
+$env:GITEE_TOKEN = "your-gitee-access-token"
 ```
 
-通过 `cordis.patch.yml` 启用插件（若工作区尚未加载 `ctx.forge`，可一并引入 `cordis.forge-registry.patch.yml`）。完整配置说明见 [docs/configuration.md](docs/configuration.md)。
+通过 `cordis.patch.yml` 启用插件（若工作区尚未加载 `ctx.forge`，可一并引入 `cordis.forge-registry.patch.yml`），重启后在 Gitee 仓库会话中直接试一句：`查看当前分支的 PR 状态和改动 diff`。完整配置说明见 [docs/configuration.md](docs/configuration.md)。
 
 ## 核心能力
 

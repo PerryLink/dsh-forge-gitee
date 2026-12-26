@@ -31,10 +31,13 @@ dsh plugin --profile <name> add dsh-forge-gitee
 Export your Gitee personal access token:
 
 ```bash
+# macOS / Linux
 export GITEE_TOKEN="your-gitee-access-token"
+# Windows PowerShell
+$env:GITEE_TOKEN = "your-gitee-access-token"
 ```
 
-Register the plugin via `cordis.patch.yml` (and include `cordis.forge-registry.patch.yml` if your workspace does not yet activate `ctx.forge`). Full configuration examples are in [docs/configuration.md](docs/configuration.md).
+Register the plugin via `cordis.patch.yml` (and include `cordis.forge-registry.patch.yml` if your workspace does not yet activate `ctx.forge`), then try in a Gitee-backed repo: `Inspect the open pull request status and diff for this branch`. Full configuration examples are in [docs/configuration.md](docs/configuration.md).
 
 ## Core Capabilities
 
