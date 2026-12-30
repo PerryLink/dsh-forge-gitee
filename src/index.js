@@ -32,6 +32,8 @@ export const inject = ['forge']
  * @returns {void}
  */
 export function apply(ctx, config = {}) {
+  const fiber = ctx?.fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const provider = new GiteeProvider(config)
   if (typeof ctx.effect === 'function') {
     ctx.effect(() => {
