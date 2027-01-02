@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Gitee change requests",
-    "description": "Read Gitee pull requests for the forge registry through Gitee API v5: status, checks, diffs, files, and descriptions."
+    "description": "Read Gitee pull requests for the forge registry through Gitee API v5: status, checks, diffs, files, and descriptions.",
+    "detail": "Zero-dependency Gitee (gitee.com, API v5) ctx.forge provider for DSH 0.4.x. Implements all required PR read/write methods plus readDescription, fetchChecks, and snapshotBatchSize while intentionally omitting unsupported optional hooks for clean unsupported signaling, with GITEE_TOKEN auth and automatic log/error token redaction."
   }
 }

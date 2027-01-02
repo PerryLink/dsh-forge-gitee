@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Gitee 变更请求",
-    "description": "通过 Gitee API v5 为 forge 注册表读取 Gitee Pull Request：状态、检查、差异、文件与描述。"
+    "description": "通过 Gitee API v5 为 forge 注册表读取 Gitee Pull Request：状态、检查、差异、文件与描述。",
+    "detail": "面向 DSH 0.4.x 的 Gitee（gitee.com，API v5）ctx.forge 适配器（零运行时依赖）。完整实现 PR 查询、状态检查、差异、文件内容、markReady 与 merge，对 API v5 未可靠支持的可选钩子显式返回 unsupported；通过 GITEE_TOKEN 环境变量鉴权并在日志与错误中自动脱敏。"
   }
 }

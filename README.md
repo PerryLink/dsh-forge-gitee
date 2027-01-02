@@ -1,126 +1,65 @@
+<div align="center">
+
 # dsh-forge-gitee
 
-[![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+**面向 DSH 0.4.x 的 Gitee（gitee.com，API v5）代码托管适配器**
 
-English | [简体中文](README-zh.md)
+DSH 0.4.x · v0.1.6 · Forge Provider · 零运行时依赖
 
-**Gitee (`gitee.com`, API v5) forge provider for DeepSeek Harness 0.4.x — registers into `ctx.forge` to inspect pull requests, checks, diffs, and files, and execute `markReady` and `merge`.**
+**简体中文** · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
-<!-- /automd:compat -->
+</div>
 
-<!-- automd:npm-downloads -->
-> npm 累计下载量：**734**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-forge-gitee)；npm 官方口径，含 CI/镜像/爬虫）
-<!-- /automd:npm-downloads -->
+`dsh-forge-gitee`（Cordis ID：`perrylink-forge-gitee`）为 DeepSeek Harness（DSH）0.4.x 的 `ctx.forge` 注册表实现 Gitee（`gitee.com`，API v5）适配器，支持 PR 状态与检查项读取、差异/文件内容查询以及 `markReady` 与 `merge` 写入，并对 API v5 未可靠支持的可选能力明确返回 `unsupported`。
 
+## 核心能力
 
-### Try This First
+- **完整 `ForgeProvider` 接口**：实现 `repositoryFromRemote`、`changeRequestFromUrl`、`changeRequestUrl`、`fetch`、`findByHead`、`readiness`、`markReady`、`merge`、`diff`、`fileText` 与 `fileUrl`。
+- **支持的可选扩展**：实现 `readDescription`、`fetchChecks` 与 `snapshotBatchSize`，在 DSH 中直接展示 PR 描述与检查状态。
+- **清晰能力边界**：刻意省略 Gitee API v5 无法可靠映射的可选钩子（`viewer`、评审回写、`commits/compare`、`viewed`、`activity`），让 `ForgeService` 明确上报 `unsupported`。
+- **令牌脱敏与双鉴权模式**：支持 `query`（默认）与 `bearer` 模式，默认读取 `GITEE_TOKEN` 并在错误与诊断日志中自动脱敏。
 
-> Inspect the open pull request status, checks, and diff for the current `gitee.com` branch.
+## 集成能力一览
 
-## Overview
+| 集成层 | 支持方法 | 说明 |
+| --- | --- | --- |
+| 坐标解析 | `repositoryFromRemote`、`changeRequestFromUrl`、`changeRequestUrl` | 解析 `gitee.com` 远程地址与 PR 链接。 |
+| 只读查询 | `fetch`、`findByHead`、`readiness`、`diff`、`fileText`、`fileUrl` | 查询 PR 状态、可合并性、代码差异与文件内容。 |
+| 写入操作 | `markReady`、`merge` | 标记草稿 PR 就绪并执行 `merge` / `squash` / `rebase`。 |
+| 可选扩展 | `readDescription`、`fetchChecks`、`snapshotBatchSize` | 提供 PR 描述、检查项与快照分批大小控制。 |
 
-`dsh-forge-gitee` implements the DeepSeek Harness (DSH) 0.4.x `ForgeProvider` contract for Gitee (`gitee.com`, REST API v5). It ships as a zero-dependency provider library plus Cordis plugin configuration (`cordis.patch.yml` and optional `cordis.forge-registry.patch.yml`), extending `ctx.forge` beyond the official GitHub and GitLab providers.
+## 安装
 
-It implements all required `ForgeProvider` methods along with `readDescription`, `fetchChecks`, and `snapshotBatchSize`, while intentionally omitting optional methods that Gitee API v5 does not cleanly support (`viewer`, review write-back, commits/compare, viewed, and activity) so `ForgeService` cleanly reports `unsupported`.
-
-## Quick Start
-
-Install the package in your DeepSeek Harness workspace:
+环境要求：DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`，Node.js `^24.22.3 || >=26.13.1`（纯 ESM，零运行时依赖）。
 
 ```bash
 dsh plugin --profile <name> add dsh-forge-gitee
 ```
 
-Export your Gitee personal access token:
+安装后在环境变量中导出 Gitee 个人访问令牌（默认 `GITEE_TOKEN`）；若工作区尚未加载 `ctx.forge`，可同时启用随包附带的 `cordis.forge-registry.patch.yml`。
 
-```bash
-# macOS / Linux
-export GITEE_TOKEN="your-gitee-access-token"
-# Windows PowerShell
-$env:GITEE_TOKEN = "your-gitee-access-token"
-```
+## 配置说明
 
-Register the plugin via `cordis.patch.yml` (and include `cordis.forge-registry.patch.yml` if your workspace does not yet activate `ctx.forge`), then try in a Gitee-backed repo: `Inspect the open pull request status and diff for this branch`. Full configuration examples are in [docs/configuration.md](docs/configuration.md).
-
-## Core Capabilities
-
-- **Complete required `ForgeProvider` surface**: Implements `repositoryFromRemote`, `changeRequestFromUrl`, `changeRequestUrl`, `fetch`, `findByHead`, `readiness`, `markReady`, `merge`, `diff`, `fileText`, and `fileUrl`.
-- **Supported optional extensions**: Implements `readDescription`, `fetchChecks`, and `snapshotBatchSize` for PR summaries and status checks in DSH.
-- **Explicit capability boundaries**: Intentionally omits unsupported optional hooks (`viewer`, review write-back, commits/compare, viewed, activity) so DSH `ForgeService` returns explicit `unsupported` signals rather than silent partial data.
-- **Token redaction**: Reads credentials from `GITEE_TOKEN` (configurable via `tokenEnv` or `token`) and redacts tokens from logs and error messages.
-- **Zero runtime dependencies**: Built purely on Node.js standard APIs.
-
-## How It Works
-
-1. **Registration**: The Cordis plugin registers the Gitee provider into DSH's `ctx.forge` registry on startup.
-2. **Remote & PR URL Mapping**: Git remotes and pull request links targeting `gitee.com` are parsed into `ForgeRepository` coordinates.
-3. **API v5 Requests & Capability Signaling**: Provider methods call Gitee API v5 with token authentication and redaction, mapping PR metadata, checks, diffs, and merge actions to `ForgeService` types while letting omitted optional methods surface cleanly as `unsupported`.
-
-## Commands, Tools & UI
-
-`dsh-forge-gitee` does not add standalone slash commands or custom UI panels; it integrates directly into DSH's `ctx.forge` service so Forge-enabled workflows work natively on `gitee.com` repositories.
-
-| Integration Layer | Supported Methods | Purpose |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| Remote & URL parsing | `repositoryFromRemote`, `changeRequestFromUrl`, `changeRequestUrl` | Parse `gitee.com` remotes and pull request URLs |
-| PR reads & files | `fetch`, `findByHead`, `readiness`, `diff`, `fileText`, `fileUrl` | Inspect PR status, merge readiness, diffs, and repository files |
-| PR writes | `markReady`, `merge` | Mark draft PRs ready and merge pull requests |
-| Optional extensions | `readDescription`, `fetchChecks`, `snapshotBatchSize` | Surface PR descriptions, check runs, and snapshot batch sizing |
+| `hosts` | `["gitee.com"]` | 允许匹配的 Gitee 主机列表。 |
+| `tokenEnv` | `"GITEE_TOKEN"` | 保存 Gitee 访问令牌的环境变量名。 |
+| `authMode` | `"query"` | 鉴权方式，可选 `"query"`（API v5 默认）或 `"bearer"`（避免令牌出现在 URL 中）。 |
+| `apiBaseUrl` | `undefined` | 可选自定义 REST API 基础地址（测试或网关场景）。 |
+| `timeoutMs` | `15000` | 单次 API 请求超时时间（毫秒）。 |
 
-## Configuration
+其余限流、缓存与分页选项详见 [docs/configuration.md](docs/configuration.md)。
 
-Configure via `cordis.patch.yml` and environment variables; see [docs/configuration.md](docs/configuration.md) for full keys, defaults, and `cordis.forge-registry.patch.yml` wiring:
+## 安全与隐私边界
 
-- `tokenEnv`: Environment variable name holding the Gitee token (defaults to `GITEE_TOKEN`).
-- `token`: Optional inline token override (prefer environment variables over storing secrets in config files).
-- Timeout and endpoint overrides: Available for testing or custom gateways (see [docs/configuration.md](docs/configuration.md)).
+- **令牌脱敏**：诊断日志与错误信息均会自动脱敏令牌；推荐通过环境变量提供 `GITEE_TOKEN`，并可按需切换 `authMode: "bearer"`。
+- **诚实能力边界**：刻意不实现 `viewer`、评审回写、`commits/compare`、`viewed` 与 `activity`，避免返回误导性的半成品结果。
+- **验证边界**：本地 Mock HTTP 测试与真实 DSH `ForgeService` 集成测试全部通过；尚未在真实 `gitee.com` 仓库执行在线写操作验证，建议先在测试仓试跑 `merge`。
 
-## Security Boundaries, Permissions & Known Limitations
+## 文档与许可证
 
-- **Token redaction**: Tokens are scrubbed from error output and diagnostic logs; prefer `GITEE_TOKEN` via environment variables rather than inline `token`.
-- **Intentional optional omissions**: `viewer`, review write-back, commits/compare, viewed, and activity are deliberately omitted so `ForgeService` reports `unsupported` cleanly instead of emulating incomplete behavior.
-- **Verification boundary**: 77/77 automated tests pass against local mock servers and the real DSH `ForgeService` integration layer; live authenticated write operations against `gitee.com` have **not** yet been verified.
-
-## Compatibility
-
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` PTC default mode)
-- **Node.js**: `^24.22.3 || >=26.13.1`
-- **Runtime dependencies**: Zero
-- **Target forge**: Gitee (`gitee.com`, REST API v5)
-
-## Extensions & Advanced Usage
-
-- **Programmatic library import**: Import the Gitee provider directly in custom Node.js scripts or Cordis plugins.
-- **Standalone forge registry setup**: Combine `cordis.patch.yml` with the bundled `cordis.forge-registry.patch.yml` if `ctx.forge` is not yet enabled in your workspace.
-
-## FAQ
-
-**Why do some optional `ForgeService` features return `unsupported` on Gitee?**
-`dsh-forge-gitee` explicitly omits optional methods (`viewer`, review write-back, commits/compare, viewed, activity) that do not map reliably to Gitee API v5, ensuring callers get a clear `unsupported` result instead of misleading fallbacks.
-
-**Does `dsh-forge-gitee` log my `GITEE_TOKEN` on API errors?**
-No. Error formatting and logging redact configured tokens before surfacing messages.
-
-**Has merging been tested on a live `gitee.com` repository?**
-Not yet. All 77/77 tests verify local mock HTTP behavior and real DSH `ForgeService` integration. Verify `markReady` and `merge` on a test repository before enabling automated writes in production.
-
-## Ecosystem & Interoperability
-
-`dsh-forge-gitee` is part of the PerryLink Forge provider suite alongside `dsh-forge-azure` and `dsh-forge-bitbucket`, and works with any DSH plugin built on `ctx.forge`. See [docs/family.md](docs/family.md) for the complete PerryLink plugin catalog.
-
-## Development & License
-
-```bash
-npm test
-```
-
-Licensed under the [Apache-2.0](LICENSE) License.
-
-<!-- automd:footer -->
-
-### 从 DSH Desktop 市场安装
-
-所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
-<!-- /automd:footer -->
+- 中文市场说明：[docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Brief: [docs/MARKET-en.md](docs/MARKET-en.md)
+- 截图分镜与采集规划：[docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- 详细配置与家族生态：[docs/configuration.md](docs/configuration.md) · [docs/family.md](docs/family.md)
+- 许可证：Apache-2.0，见 [LICENSE](LICENSE)
