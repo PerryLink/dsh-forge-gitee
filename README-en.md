@@ -4,7 +4,7 @@
 
 **Gitee (gitee.com, API v5) Forge Provider Plugin for DSH 0.4.x**
 
-DSH 0.4.x · v0.1.6 · Forge Provider · Zero Runtime Dependencies
+DSH 0.4.x · v0.1.7 · Forge Provider · Zero Runtime Dependencies
 
 [简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
